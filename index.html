@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Focus</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Daily Focus: Tu Planificador de Productividad</h1>
+            <p>Optimiza tu rutina diaria. Prioriza, enfócate y mide tu progreso personal.</p>
+            <div class="header-utils">
+                <button type="button" id="toggleDarkMode" class="secundario">Cambiar a Modo Oscuro</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="formulario">
+            <h2>Gestión del Tiempo y Tareas (Horas y Minutos/Día)</h2>
+            <form id="focusForm">
+                
+                <label for="trabajo-horas"><strong>1. Tarea Crítica (Trabajo/Estudio) - Tiempo:</strong></label>
+                <div class="input-tiempo">
+                    <input type="number" id="trabajo-horas" placeholder="Horas (Ej: 4)" required min="0">
+                    <input type="number" id="trabajo-minutos" placeholder="Minutos (Ej: 30)" required min="0" max="59">
+                </div>
+
+                <label for="ejercicio-horas"><strong>2. Hábito (Ejercicio/Meditación) - Tiempo:</strong></label>
+                <div class="input-tiempo">
+                    <input type="number" id="ejercicio-horas" placeholder="Horas (Ej: 1)" required min="0">
+                    <input type="number" id="ejercicio-minutos" placeholder="Minutos (Ej: 0)" required min="0" max="59">
+                </div>
+                
+                <label for="ocio-horas"><strong>3. Tiempo Personal - Tiempo:</strong></label>
+                <div class="input-tiempo">
+                    <input type="number" id="ocio-horas" placeholder="Horas (Ej: 2)" required min="0">
+                    <input type="number" id="ocio-minutos" placeholder="Minutos (Ej: 15)" required min="0" max="59">
+                </div>
+
+                <label for="concentracion"><strong>4. Nivel de Concentración Estimado (Impacto):</strong></label>
+                <select id="concentracion">
+                    <option value="alta">Concentración Alta (x1.2 Productividad)</option>
+                    <option value="media">Concentración Media (x1.0 Productividad)</option>
+                    <option value="baja">Concentración Baja (x0.8 Productividad)</option>
+                </select>
+                
+                <label for="dormir-horas"><strong>5. Tiempo de Sueño Estimado - Tiempo:</strong></label>
+                <div class="input-tiempo">
+                    <input type="number" id="dormir-horas" placeholder="Horas (Ej: 8)" required min="0">
+                    <input type="number" id="dormir-minutos" placeholder="Minutos (Ej: 0)" required min="0" max="59">
+                </div>
+
+
+                <div class="botones-accion">
+                    <button type="button" id="btnCalcular">Analizar Productividad</button>
+                    <button type="button" id="btnExportar" class="secundario">Exportar Resumen</button>
+                    <button type="button" id="btnResetProgreso" class="terciario">Reiniciar Progreso</button>
+                </div>
+            </form>
+        </section>
+        
+        <section class="pomodoro-section">
+            <h2>Herramienta de Enfoque</h2>
+            <input type="number" id="pomodoroDuracion" placeholder="Minutos (Ej: 25)" min="1" value="25">
+            <button type="button" id="btnIniciarPomodoro" class="accion-pomodoro">Iniciar Pomodoro</button>
+            <p id="pomodoroStatus" class="status-ok">Listo para iniciar.</p>
+        </section>
+
+        <div id="quoteArea" class="cita-motivacional">
+            "Cargando cita inspiradora..."
+        </div>
+        
+        <section class="resultado">
+            <h2 id="focusRating"> Nivel de Enfoque: PENDIENTE</h2>
+            <table id="tablaResultado">
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Detalle</th>
+                        <th>Valor Calculado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2"><strong>Horas Totales Planificadas / (24 hrs)</strong></td>
+                        <td id="totalTiempo"><strong>0 hrs</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <canvas id="graficoTiempo"></canvas>
+        </section>
+
+        <section class="imagen">
+            <img src="planeta.jpg">
+        </section>
+    </main>
+
+    <footer>
+        <p>Herramienta de Productividad Personal | Enfócate en lo que importa.</p>
+        <br>
+        <p>Proyecto elaborado por: Xavier May y Laura Jimenez.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
